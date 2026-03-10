@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparative Environmental Frameworks — Utah · Italy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Source+Sans+3:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --usu-blue:       #003876;
+    --usu-mid:        #1a5ca8;
+    --usu-light:      #d6e4f7;
+    --it-green:       #006B3C;
+    --it-mid:         #2e8b57;
+    --it-light:       #d6f0e3;
+    --gold:           #c8961e;
+    --gold-light:     #fdf3dc;
+    --dark:           #0d1b2a;
+    --text:           #1a2b3c;
+    --muted:          #5a6f82;
+    --border:         #d4dde8;
+    --bg:             #f7f9fc;
+    --white:          #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(0,56,118,0.97);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    color: white; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-flag { font-size: 1.1rem; }
+  .nav-links { display: flex; gap: 1.6rem; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); font-size: 0.82rem;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    background: linear-gradient(135deg, #001f4d 0%, #003876 45%, #00509e 75%, #1a6b3a 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding-top: 58px;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px);
+    pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; top: -100px; right: -100px; background: rgba(200,150,30,0.15); }
+  .orb2 { width: 400px; height: 400px; bottom: -80px; left: -80px; background: rgba(0,107,60,0.2); }
+  .hero-inner {
+    position: relative; z-index: 1; text-align: center;
+    padding: 4rem 2rem; max-width: 900px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 18px; border-radius: 50px; margin-bottom: 2.5rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900;
+    color: white; line-height: 1.15; margin-bottom: 1.2rem;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.15rem; color: rgba(255,255,255,0.75);
+    max-width: 640px; margin: 0 auto 3rem;
+    font-weight: 300;
+  }
+  .hero-flags { font-size: 2rem; margin-bottom: 1.5rem; letter-spacing: 0.5rem; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: #2a1800;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em;
+    padding: 14px 32px; border-radius: 4px; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(200,150,30,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,150,30,0.5); }
+
+  /* ── STAT TICKER ── */
+  .stat-bar {
+    background: var(--dark); padding: 1.8rem 2rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0; border-bottom: 3px solid var(--gold);
+  }
+  .stat-item {
+    text-align: center; padding: 0.8rem 1rem;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem; font-weight: 500; color: var(--gold);
+    display: block;
+  }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .section-eyebrow.blue { color: var(--usu-mid); }
+  .section-eyebrow.green { color: var(--it-mid); }
+  .section-eyebrow.gold { color: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-title span { color: var(--usu-blue); }
+  .section-title span.green { color: var(--it-green); }
+  .section-desc { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin-bottom: 3rem; }
+  .rule { width: 48px; height: 4px; border-radius: 2px; margin-bottom: 2rem; }
+  .rule.blue { background: var(--usu-blue); }
+  .rule.green { background: var(--it-green); }
+  .rule.gold { background: var(--gold); }
+
+  /* ── INTRO GRID ── */
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+  .intro-card {
+    background: white; padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .intro-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 6px; height: 100%;
+  }
+  .intro-card.usa::before { background: var(--usu-blue); }
+  .intro-card.ita::before { background: var(--it-green); }
+  .intro-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 0.6rem;
+  }
+  .intro-card.usa h3 { color: var(--usu-blue); }
+  .intro-card.ita h3 { color: var(--it-green); }
+  .intro-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+  .intro-card .flag-large { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  /* ── CHARTS SECTION ── */
+  #charts { background: white; }
+  .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .chart-card {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.8rem; position: relative;
+    transition: box-shadow 0.3s;
+  }
+  .chart-card:hover { box-shadow: 0 8px 30px rgba(0,56,118,0.1); }
+  .chart-card.wide { grid-column: 1 / -1; }
+  .chart-title {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--usu-blue);
+    margin-bottom: 0.3rem;
+  }
+  .chart-subtitle { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.5rem; }
+  canvas { max-height: 280px; }
+  .chart-card.wide canvas { max-height: 320px; }
+
+  /* ── COMPARISON ── */
+  #comparison { background: var(--dark); }
+  #comparison .section-title { color: white; }
+  #comparison .section-title span { color: var(--gold); }
+  #comparison .section-desc { color: rgba(255,255,255,0.55); }
+  .comparison-table {
+    width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.03);
+    border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .comparison-table th {
+    padding: 1rem 1.4rem; font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .comparison-table th:first-child { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); text-align: left; }
+  .comparison-table th.usa { background: rgba(0,56,118,0.6); color: rgba(255,255,255,0.9); text-align: center; }
+  .comparison-table th.ita { background: rgba(0,107,60,0.5); color: rgba(255,255,255,0.9); text-align: center; }
+  .comparison-table td {
+    padding: 0.9rem 1.4rem; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+  .comparison-table td:first-child { color: rgba(255,255,255,0.5); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .comparison-table td.usa { color: #a8c8f0; text-align: center; }
+  .comparison-table td.ita { color: #a8e0c0; text-align: center; }
+  .comparison-table tr:hover td { background: rgba(255,255,255,0.03); }
+
+  /* ── WATER CRISIS ── */
+  #water { background: linear-gradient(to bottom, #f0f4f9, white); }
+  .water-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .water-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .wstat {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem; text-align: center;
+    border-top: 3px solid var(--usu-blue);
+  }
+  .wstat .n {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem; font-weight: 500; color: var(--usu-blue);
+    display: block;
+  }
+  .wstat .l { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+  .lake-vis {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 2rem; text-align: center;
+  }
+  .lake-vis h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--usu-blue); margin-bottom: 1rem; }
+
+  /* ── TIMELINE ── */
+  #timeline { background: white; }
+  .timeline-wrap { position: relative; padding-left: 2rem; }
+  .timeline-wrap::before {
+    content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: linear-gradient(to bottom, var(--usu-blue), var(--it-green));
+  }
+  .tl-item { position: relative; margin-bottom: 2.5rem; padding-left: 2rem; }
+  .tl-dot {
+    position: absolute; left: -2rem; top: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid white; box-shadow: 0 0 0 2px currentColor;
+  }
+  .tl-dot.usa { color: var(--usu-blue); background: var(--usu-blue); }
+  .tl-dot.ita { color: var(--it-green); background: var(--it-green); }
+  .tl-year {
+    font-family: 'DM Mono', monospace; font-size: 0.8rem;
+    font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .tl-year.usa { color: var(--usu-blue); }
+  .tl-year.ita { color: var(--it-green); }
+  .tl-item h4 { font-size: 1rem; font-weight: 700; color: var(--dark); margin-bottom: 0.3rem; }
+  .tl-item p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── GLOSSARY ── */
+  #glossary { background: var(--bg); }
+  .gloss-filter { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .gf-btn {
+    padding: 6px 16px; border-radius: 50px; border: 1.5px solid var(--border);
+    background: white; color: var(--muted); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.04em; cursor: pointer; transition: all 0.2s;
+  }
+  .gf-btn:hover, .gf-btn.active { background: var(--usu-blue); color: white; border-color: var(--usu-blue); }
+  .gloss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+  .gterm {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 1.2rem;
+    border-left: 4px solid transparent; transition: all 0.25s;
+  }
+  .gterm:hover { border-left-color: var(--usu-blue); box-shadow: 0 4px 16px rgba(0,56,118,0.08); }
+  .gterm.ita:hover { border-left-color: var(--it-green); }
+  .gterm .en { font-weight: 700; font-size: 0.92rem; color: var(--dark); }
+  .gterm .it { color: var(--it-green); font-size: 0.82rem; font-style: italic; margin: 3px 0; }
+  .gterm .ctx { font-size: 0.8rem; color: var(--muted); }
+  .gterm-tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 8px;
+    border-radius: 20px; margin-bottom: 6px;
+  }
+  .tag-air { background: #e8f0fe; color: #1a5ca8; }
+  .tag-water { background: #e8f5fe; color: #0277bd; }
+  .tag-nitrates { background: #e8f5e9; color: var(--it-green); }
+  .tag-law { background: #fff8e1; color: #c8961e; }
+
+  /* ── RESOURCES ── */
+  #resources { background: white; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .res-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.5rem; text-decoration: none; color: inherit;
+    transition: all 0.25s; display: flex; flex-direction: column;
+    background: white;
+  }
+  .res-card:hover { box-shadow: 0 8px 24px rgba(0,56,118,0.12); transform: translateY(-3px); border-color: var(--usu-blue); }
+  .res-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .res-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+  .res-card p { font-size: 0.82rem; color: var(--muted); flex: 1; }
+  .res-link { font-size: 0.75rem; font-weight: 600; color: var(--usu-blue); margin-top: 1rem; letter-spacing: 0.04em; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark); color: rgba(255,255,255,0.5);
+    padding: 3rem 2rem; text-align: center;
+  }
+  footer .collab { font-size: 1rem; color: white; margin-bottom: 0.5rem; font-weight: 600; }
+  footer .sub { font-size: 0.82rem; }
+  footer .flags { font-size: 1.5rem; margin-bottom: 1rem; letter-spacing: 0.3rem; }
+
+  /* ── DONUT INFO BOX ── */
+  .donut-wrap { display: flex; align-items: center; gap: 2rem; }
+  .donut-legend { display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .leg-item { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; }
+  .leg-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+  /* ── SCROLL ANIMATION ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .charts-grid, .intro-grid, .water-grid { grid-template-columns: 1fr; }
+    .chart-card.wide { grid-column: auto; }
+    .comparison-table { font-size: 0.78rem; }
+    .comparison-table td, .comparison-table th { padding: 0.7rem 0.8rem; }
+    .nav-links { display: none; }
+    .donut-wrap { flex-direction: column; }
+    .water-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="nav-flag">🇺🇸🇮🇹</span>
+    Utah · Italy Environmental Law
+  </a>
+  <div class="nav-links">
+    <a href="#charts">Data</a>
+    <a href="#comparison">Compare</a>
+    <a href="#water">Water Crisis</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#resources">Resources</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span>🎓</span> USU × IIS MENDEL - Villa Cortese (MI), Lombardia
+    </div>
+    <div class="hero-flags">🇺🇸 · 🇮🇹</div>
+    <h1>Comparative <em>Environmental</em><br>Frameworks</h1>
+    <p class="hero-sub">A cross-cultural research report on air quality, water rights, and agricultural regulation — bridging Utah State University and Italian agricultural science.</p>
+    <a class="hero-cta" href="#charts">Explore the Data ↓</a>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item"><span class="stat-num" data-target="338">0</span><span class="stat-label">% US GDP Growth since 1970</span></div>
+  <div class="stat-item"><span class="stat-num" data-target="79">0</span><span class="stat-label">% Reduction in air pollutants</span></div>
+  <div class="stat-item"><span class="stat-num" data-target="90">0</span><span class="stat-label">% of Utah PM2.5 = NH₄NO₃</span></div>
+  <div class="stat-item"><span class="stat-num" data-target="64">0</span><span class="stat-label">% basin water used by agriculture</span></div>
+  <div class="stat-item"><span class="stat-num" data-target="170">0</span><span class="stat-label">kg N/ha/yr max in Italian ZVN</span></div>
+  <div class="stat-item"><span class="stat-num">€70B</span><span class="stat-label">Annual cost of N-pollution in EU</span></div>
+</div>
+
+<!-- INTRO CARDS -->
+<section id="intro" style="padding: 0; background: var(--bg);">
+  <div class="intro-grid">
+    <div class="intro-card usa reveal">
+      <span class="flag-large">🇺🇸</span>
+      <h3>Utah State University Context</h3>
+      <p>Utah faces extreme aridity — annual precipitation 250–500mm, a prolonged megadrought, and the rapid desiccation of the Great Salt Lake. The Prior Appropriation water doctrine ("First in time, first in right") governs scarce water allocation. Wintertime temperature inversions trap ammonium nitrate particulate matter in mountain valleys, creating severe air quality crises at the intersection of urban NOx and agricultural ammonia.</p>
+    </div>
+    <div class="intro-card ita reveal">
+      <span class="flag-large">🇮🇹</span>
+      <h3>Contesto Italiano — Po Valley, Lombardia</h3>
+      <p>La Pianura Padana presenta sfide opposte: abbondanza d'acqua ma un'altissima densità di allevamenti intensivi. Il principale problema ambientale è il surplus di nutrienti — nitrati e fosforo che causano eutrofizzazione nel sistema idrico adriatico. Il quadro normativo europeo (Direttiva Nitrati 91/676/CEE, D.lgs. 152/2006) impone limiti rigorosi, piani di utilizzazione agronomica e divieti invernali di spandimento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section id="charts">
+  <div class="container">
+    <div class="section-eyebrow blue">Data Visualization</div>
+    <div class="rule blue"></div>
+    <h2 class="section-title">The <span>Numbers</span> Behind the Law</h2>
+    <p class="section-desc">Five decades of US environmental data, Utah's PM2.5 chemistry, and the Italian nitrogen puzzle — visualized.</p>
+
+    <div class="charts-grid">
+
+      <!-- Chart 1: Emissions Reduction -->
+      <div class="chart-card wide reveal">
+        <div class="chart-title">U.S. Air Pollutant Reductions vs. Economic Growth (1970–2024)</div>
+        <div class="chart-subtitle">Clean Air Act outcomes: % change from baseline year to 2024</div>
+        <canvas id="emissionsChart"></canvas>
+      </div>
+
+      <!-- Chart 2: PM2.5 Composition -->
+      <div class="chart-card reveal">
+        <div class="chart-title">Utah PM2.5 Composition on Peak Inversion Days</div>
+        <div class="chart-subtitle">Northern Utah winter air quality — source breakdown</div>
+        <div class="donut-wrap">
+          <canvas id="pm25Chart" style="max-width:200px; max-height:200px;"></canvas>
+          <div class="donut-legend">
+            <div class="leg-item"><div class="leg-dot" style="background:#c8961e"></div> Ammonium Nitrate (NH₄NO₃) — <strong>90%</strong></div>
+            <div class="leg-item"><div class="leg-dot" style="background:#003876"></div> Primary combustion particles — 6%</div>
+            <div class="leg-item"><div class="leg-dot" style="background:#5a8fd4"></div> Other secondary particles — 4%</div>
+          </div>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:1rem;">NH₃ from agriculture + NOx from vehicles → NH₄NO₃ in cold inversion air</p>
+      </div>
+
+      <!-- Chart 3: Water Use -->
+      <div class="chart-card reveal">
+        <div class="chart-title">Great Salt Lake Basin — Consumptive Water Use</div>
+        <div class="chart-subtitle">Why the lake is shrinking: who takes the water</div>
+        <canvas id="waterChart" style="max-height:240px;"></canvas>
+      </div>
+
+      <!-- Chart 4: GSL Cause Breakdown -->
+      <div class="chart-card reveal">
+        <div class="chart-title">Causes of Great Salt Lake Level Decline</div>
+        <div class="chart-subtitle">Attribution of total lake-level drop (%)</div>
+        <canvas id="lakeChart" style="max-height:240px;"></canvas>
+      </div>
+
+      <!-- Chart 5: Italy Nitrogen -->
+      <div class="chart-card reveal">
+        <div class="chart-title">EU Agricultural Nitrogen Pollution — Scale</div>
+        <div class="chart-subtitle">Livestock sector's share of European pollution flows</div>
+        <canvas id="nitrogenChart" style="max-height:240px;"></canvas>
+      </div>
+
+      <!-- Chart 6: Economic Data -->
+      <div class="chart-card reveal">
+        <div class="chart-title">Great Salt Lake Economic Value (Annual, USD)</div>
+        <div class="chart-subtitle">What's at stake if the lake disappears</div>
+        <canvas id="economyChart" style="max-height:240px;"></canvas>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="section-eyebrow gold">Side-by-Side Analysis</div>
+    <div class="rule gold"></div>
+    <h2 class="section-title" style="color:white;">Utah <span>vs.</span> Lombardy</h2>
+    <p class="section-desc">Diametrically opposed environmental challenges — divergent legal solutions.</p>
+
+    <div class="reveal">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th class="usa">🇺🇸 Utah, USA</th>
+            <th class="ita">🇮🇹 Lombardy, Italy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Core Challenge</td>
+            <td class="usa">Water scarcity — too much taken OUT of the system</td>
+            <td class="ita">Nutrient overload — too much put BACK in</td>
+          </tr>
+          <tr>
+            <td>Annual Rainfall</td>
+            <td class="usa">250–500 mm (arid desert)</td>
+            <td class="ita">700–900 mm (temperate Po Valley)</td>
+          </tr>
+          <tr>
+            <td>Water Law Paradigm</td>
+            <td class="usa">Prior Appropriation: perpetual private property right</td>
+            <td class="ita">Public concession: temporary state-granted right</td>
+          </tr>
+          <tr>
+            <td>Key Environmental Hazard</td>
+            <td class="usa">Dry rivers, desiccating terminal lake, toxic dust storms</td>
+            <td class="ita">Eutrophication, dead zones in the Adriatic Sea</td>
+          </tr>
+          <tr>
+            <td>Legal Framework</td>
+            <td class="usa">NEPA + CAA + Prior Appropriation + H.B. 33, 520, S.B. 18</td>
+            <td class="ita">EU Nitrates Directive + Testo Unico Ambientale + Regional DGR</td>
+          </tr>
+          <tr>
+            <td>N Application Limit</td>
+            <td class="usa">No direct N cap — focus on water quantity</td>
+            <td class="ita">Max 170 kg N/ha/yr (ZVN) / 340 kg N/ha/yr (ZnVN)</td>
+          </tr>
+          <tr>
+            <td>Policy Lever</td>
+            <td class="usa">50–75% cost-sharing grants for precision irrigation; "saved water" rights</td>
+            <td class="ita">PUA nitrogen plans; mandatory winter storage; spreading bans</td>
+          </tr>
+          <tr>
+            <td>Key Indicator</td>
+            <td class="usa">Great Salt Lake water elevation</td>
+            <td class="ita">Nitrate concentration in Po Valley aquifers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- WATER CRISIS -->
+<section id="water">
+  <div class="container">
+    <div class="section-eyebrow blue">Utah Water Crisis</div>
+    <div class="rule blue"></div>
+    <h2 class="section-title">The Drying of the <span>Great Salt Lake</span></h2>
+    <p class="section-desc">A terminal basin under existential threat — where water law meets climate reality.</p>
+    <div class="water-grid">
+      <div class="reveal">
+        <p style="color:var(--muted); margin-bottom:1.5rem;">The Great Salt Lake is a terminal basin — water enters via rivers, but leaves only through evaporation, leaving behind salts and minerals. Over two decades, the lake has shrunk dramatically, exposing a lakebed laced with arsenic and heavy metals.</p>
+        <p style="color:var(--muted); margin-bottom:1.5rem;">Human water diversion accounts for <strong style="color:var(--usu-blue)">67–73%</strong> of the total lake-level decline. Agriculture alone consumes <strong style="color:var(--usu-blue)">~64%</strong> of consumptive water in the basin. The "Use it or Lose it" doctrine of Prior Appropriation has historically discouraged conservation.</p>
+        <p style="color:var(--muted);">Utah's landmark legislative response — H.B. 33, H.B. 520, and S.B. 18 — creates new legal pathways for farmers to conserve water without losing their property rights, and pairs legal reform with 50–75% cost-sharing grants for precision irrigation technology.</p>
+        <div class="water-stats">
+          <div class="wstat"><span class="n">$1.9B</span><span class="l">Annual economic value</span></div>
+          <div class="wstat"><span class="n">10M+</span><span class="l">Migratory birds annually</span></div>
+          <div class="wstat"><span class="n">$1.2B</span><span class="l">Ski industry (lake-effect snow)</span></div>
+          <div class="wstat"><span class="n">+3°F</span><span class="l">Temp. rise in N. Utah since 1983</span></div>
+        </div>
+      </div>
+      <div class="lake-vis reveal">
+        <h4>Lake Level Decline Attribution</h4>
+        <canvas id="lakePieChart" style="max-height:260px;"></canvas>
+        <p style="font-size:0.78rem; color:var(--muted); margin-top:1rem; text-align:center;">Source: Great Salt Lake Strike Team Research · USU Extension</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="section-eyebrow gold">Legislative History</div>
+    <div class="rule gold"></div>
+    <h2 class="section-title">Key <span>Legislation</span> Timeline</h2>
+    <p class="section-desc">Five decades of environmental law — from foundational statutes to modern reforms.</p>
+    <div class="timeline-wrap reveal">
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">1969 — USA</div>
+        <h4>National Environmental Policy Act (NEPA)</h4>
+        <p>The "Magna Carta" of federal environmental law — mandates environmental impact assessments (EIS/VIA) before major federal actions.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">1970 — USA</div>
+        <h4>Clean Air Act (CAA) — Original Passage</h4>
+        <p>Established National Ambient Air Quality Standards (NAAQS) for 6 criteria pollutants. Created the EPA. Launched cooperative federalism in environmental regulation.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">1990 — USA</div>
+        <h4>Clean Air Act Amendments</h4>
+        <p>Paradigm shift to technology-based regulation of Hazardous Air Pollutants (HAPs). Established Maximum Achievable Control Technology (MACT) standards.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot ita"></div>
+        <div class="tl-year ita">1991 — EU</div>
+        <h4>Nitrates Directive — 91/676/EEC</h4>
+        <p>EU cornerstone legislation protecting water from agricultural nitrogen pollution. Mandates Nitrate Vulnerable Zones (ZVN), action programs, and spreading limits.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot ita"></div>
+        <div class="tl-year ita">2006 — Italy</div>
+        <h4>Testo Unico Ambientale — D.lgs. 152/2006</h4>
+        <p>Italy's comprehensive environmental code. Establishes VIA/VAS procedures, water concession framework (demanio idrico statale), and transposes EU Nitrates Directive.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">2023 — Utah</div>
+        <h4>H.B. 33 — Instream Water Flow Amendments</h4>
+        <p>Expands "beneficial use" to include leaving water in rivers for environmental needs. Farmers can lease unused water to the state without forfeiting their property rights.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">2023 — Utah</div>
+        <h4>H.B. 520 — Fallow Land Amendments</h4>
+        <p>Allows intentional land fallowing during drought without losing water rights or favorable agricultural tax assessments — requires a land management plan with the county.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot ita"></div>
+        <div class="tl-year ita">2024 — Lombardy</div>
+        <h4>D.G.R. XII/4284 — Programma d'Azione Nitrati 2024–2027</h4>
+        <p>Updated regional Nitrates Action Program with reinforced PUA obligations, mandatory winter cover crops, and dynamic Bollettino Nitrati coordination by ERSAF.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot usa"></div>
+        <div class="tl-year usa">2024 — Utah</div>
+        <h4>S.B. 18 — Water Modifications</h4>
+        <p>Legally defines "saved water" — guaranteeing that farmers who invest in efficient irrigation technology retain ownership of the water they conserve. Can be leased or utilized.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="container">
+    <div class="section-eyebrow green">Bilingual Reference</div>
+    <div class="rule green"></div>
+    <h2 class="section-title">Technical <span class="green">Glossary</span></h2>
+    <p class="section-desc">Key English–Italian terminology for agricultural and environmental science.</p>
+    <div class="gloss-filter">
+      <button class="gf-btn active" onclick="filterGloss('all')">All Terms</button>
+      <button class="gf-btn" onclick="filterGloss('air')">Air Quality</button>
+      <button class="gf-btn" onclick="filterGloss('water')">Water Law</button>
+      <button class="gf-btn" onclick="filterGloss('nitrates')">Nitrates / EU</button>
+      <button class="gf-btn" onclick="filterGloss('law')">Legal Framework</button>
+    </div>
+    <div class="gloss-grid" id="glossGrid">
+      <!-- Generated by JS below -->
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="container">
+    <div class="section-eyebrow blue">USU Extension · Risorse Didattiche</div>
+    <div class="rule blue"></div>
+    <h2 class="section-title">Multimedia <span>Resources</span></h2>
+    <p class="section-desc">Open-access videos, fact sheets, and infographics from Utah State University Extension — ideal for classroom use and technical English comprehension.</p>
+    <div class="res-grid">
+      <a class="res-card reveal" href="https://www.youtube.com/watch?v=vV_BURXnxMc" target="_blank">
+        <div class="res-icon">🎬</div>
+        <h4>Water Conservation in Landscaping</h4>
+        <p>Dr. Kelly Kopp on high vs. low water "localscapes," turfgrass efficiency, and drone measurement of cooling effects in arid environments.</p>
+        <div class="res-link">youtube.com → USU Research ↗</div>
+      </a>
+      <a class="res-card reveal" href="https://www.youtube.com/watch?v=9-wab5qX11w" target="_blank">
+        <div class="res-icon">🏙️</div>
+        <h4>Landscape Architecture & Environmental Planning</h4>
+        <p>USU's LAEP program — 3D printing, makerspaces, and real-world modeling for sustainable water-efficient urban design.</p>
+        <div class="res-link">youtube.com → USU LAEP ↗</div>
+      </a>
+      <a class="res-card reveal" href="https://www.youtube.com/watch?v=bqI2Hp5sVAU" target="_blank">
+        <div class="res-icon">📰</div>
+        <h4>Utah's Environmental Report Summary</h4>
+        <p>Local news broadcast covering successes and struggles: Great Salt Lake, summer ozone, wildfire mitigation, cut-flower industry. Excellent for English listening practice.</p>
+        <div class="res-link">youtube.com → USU Report ↗</div>
+      </a>
+      <a class="res-card reveal" href="https://extension.usu.edu/permaculture/videos" target="_blank">
+        <div class="res-icon">🌱</div>
+        <h4>Permaculture & Rainwater Harvesting</h4>
+        <p>Library of documentaries on greywater systems, composting, soil health, and combating desertification — including Brad Lancaster's Planting the Rain.</p>
+        <div class="res-link">extension.usu.edu ↗</div>
+      </a>
+      <a class="res-card reveal" href="https://extension.usu.edu/sustainability/research/utah-air-quality" target="_blank">
+        <div class="res-icon">🌫️</div>
+        <h4>Air Quality & Sustainability Infographics</h4>
+        <p>Visual explanations of PM2.5, temperature inversions, and actionable emission-reduction steps. Ideal for classroom display and Italian-English technical vocabulary practice.</p>
+        <div class="res-link">extension.usu.edu ↗</div>
+      </a>
+      <a class="res-card reveal" href="https://ag.utah.gov/ag-water-optimization/" target="_blank">
+        <div class="res-icon">💧</div>
+        <h4>Agricultural Water Optimization Program</h4>
+        <p>UDAF program offering 50–75% cost-sharing grants for precision irrigation technology. Fact sheets, survey results, and application guides.</p>
+        <div class="res-link">ag.utah.gov/ag-water-optimization ↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flags">🇺🇸 · 🇮🇹</div>
+  <div class="collab">Utah State University × IIS MENDEL - Villa Cortese (MI), Lombardia</div>
+  <div class="sub">Comparative Environmental Frameworks · Academic Exchange 2025–2026 · Prepared By Prof. Crespi and Prof. Hampton for cross-cultural agricultural science education_This page belongs to IIS MENDEL - Villa Cortese (MI)</div>
+</footer>
+
+<script>
+/* ── COUNTER ANIMATION ── */
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current + '%';
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const counterObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); counterObserver.disconnect(); }
+}, { threshold: 0.3 });
+counterObserver.observe(document.querySelector('.stat-bar'));
+
+/* ── CHART.JS CHARTS ── */
+Chart.defaults.font.family = "'Source Sans 3', sans-serif";
+Chart.defaults.color = '#5a6f82';
+
+// 1. Emissions Reduction Bar Chart
+new Chart(document.getElementById('emissionsChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Lead / Pb', 'Sulfur Dioxide / SO₂', 'Carbon Monoxide / CO', 'Nitrogen Dioxide / NO₂', 'PM2.5 Fine Particles', 'Ground-Level Ozone'],
+    datasets: [
+      {
+        label: '% Reduction (Pollutants)',
+        data: [-86, -93, -80, -63, -46, -24],
+        backgroundColor: ['#003876','#1a5ca8','#2e7bc4','#4a93d0','#6aaedd','#8cc5e8'],
+        borderRadius: 4,
+        yAxisID: 'y',
+      },
+      {
+        label: '% Change (Economic - GDP)',
+        type: 'line',
+        data: [null, null, null, null, null, 338],
+        borderColor: '#c8961e',
+        backgroundColor: 'rgba(200,150,30,0.1)',
+        borderWidth: 2.5,
+        pointRadius: 6,
+        pointBackgroundColor: '#c8961e',
+        yAxisID: 'y2',
+        tension: 0.4,
+        spanGaps: true,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          label: ctx => ctx.dataset.label + ': ' + Math.abs(ctx.raw) + '%' + (ctx.datasetIndex === 0 ? ' reduction' : ' growth')
+        }
+      }
+    },
+    scales: {
+      y: { title: { display: true, text: 'Pollutant Reduction (%)' }, max: 0, min: -100 },
+      y2: { position: 'right', title: { display: true, text: 'GDP Growth (%)' }, min: 0, max: 400, grid: { drawOnChartArea: false } }
+    }
+  }
+});
+
+// 2. PM2.5 Donut
+new Chart(document.getElementById('pm25Chart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Ammonium Nitrate (NH₄NO₃)', 'Primary Combustion Particles', 'Other Secondary Particles'],
+    datasets: [{ data: [90, 6, 4], backgroundColor: ['#c8961e','#003876','#5a8fd4'], borderWidth: 0, hoverOffset: 6 }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    cutout: '70%',
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.raw + '%' } }
+    }
+  }
+});
+
+// 3. Water Use Bar
+new Chart(document.getElementById('waterChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Agriculture\n(Irrigation)', 'Municipal &\nIndustrial', 'Residential\nLawn Watering', 'Other\nConsumptive'],
+    datasets: [{
+      label: '% of Total Consumptive Use',
+      data: [64, 17, 8, 11],
+      backgroundColor: ['#003876','#1a5ca8','#4a93d0','#8cc5e8'],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true, indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: { x: { max: 80, title: { display: true, text: '% of Consumptive Use' } } }
+  }
+});
+
+// 4. Lake Decline Causes
+new Chart(document.getElementById('lakeChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Human Diversion\n(Agriculture)', 'Human Diversion\n(Municipal)', 'Direct Evaporation\n(Climate-driven)', 'Other / Uncertainty'],
+    datasets: [{
+      label: '% Contribution to Lake Decline',
+      data: [52, 18, 9, 21],
+      backgroundColor: ['#c8961e','#e8b840','#003876','#8cc5e8'],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { title: { display: true, text: '% of Total Decline' }, max: 60 } }
+  }
+});
+
+// 5. EU Nitrogen
+new Chart(document.getElementById('nitrogenChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Nitrogen to Aquatic\nSystems (from livestock)', 'Ammonia Emissions\n(from livestock)', 'Other Agricultural\nSources'],
+    datasets: [{
+      label: '% of Agricultural Total',
+      data: [81, 87, 19],
+      backgroundColor: ['#006B3C','#2e8b57','#a8dfc0'],
+      borderRadius: 4,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { max: 100, title: { display: true, text: '% of Agricultural Total' } } }
+  }
+});
+
+// 6. GSL Economy
+new Chart(document.getElementById('economyChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Mineral Extraction & Brine Shrimp', 'Ski Industry (lake-effect snow)', 'Other Ecosystem Services'],
+    datasets: [{
+      data: [700, 1200, 200],
+      backgroundColor: ['#003876','#5a8fd4','#c8961e'],
+      borderWidth: 0, hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true, cutout: '60%',
+    plugins: {
+      legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+      tooltip: { callbacks: { label: ctx => ctx.label + ': $' + ctx.raw + 'M' } }
+    }
+  }
+});
+
+// 7. Lake Pie in Water Section
+new Chart(document.getElementById('lakePieChart'), {
+  type: 'pie',
+  data: {
+    labels: ['Agricultural diversion (64%)', 'Municipal/industrial (25%)', 'Direct evaporation/climate (11%)'],
+    datasets: [{
+      data: [64, 25, 11],
+      backgroundColor: ['#c8961e','#003876','#5a8fd4'],
+      borderWidth: 0,
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: true,
+    plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+  }
+});
+
+/* ── GLOSSARY DATA ── */
+const glossTerms = [
+  { en: 'Environmental Impact Statement (EIS)', it: 'Valutazione di Impatto Ambientale (VIA)', ctx: 'Required under NEPA for major federal projects with significant ecological impact.', cat: 'law' },
+  { en: 'National Ambient Air Quality Standards (NAAQS)', it: 'Standard Nazionali di Qualità dell\'Aria Ambientale', ctx: 'Legally binding maximum atmospheric concentrations for 6 criteria pollutants.', cat: 'air' },
+  { en: 'Temperature Inversion (Inversione Termica)', it: 'Inversione Termica', ctx: 'Meteorological event trapping cold, polluted air in valleys — main driver of Utah PM2.5.', cat: 'air' },
+  { en: 'Particulate Matter 2.5 (PM2.5)', it: 'Particolato Fine PM2.5', ctx: 'Particles <2.5 μm penetrating deep into lung alveoli; 90% is NH₄NO₃ in Utah inversions.', cat: 'air' },
+  { en: 'Maximum Achievable Control Technology (MACT)', it: 'Migliore Tecnologia di Controllo Disponibile', ctx: 'Technology-based standard for Hazardous Air Pollutants under the 1990 CAA amendments.', cat: 'air' },
+  { en: 'Prior Appropriation Doctrine', it: 'Principio di Priorità Temporale (Acquisizione Precedente)', ctx: '\"First in time, first in right\" — Western US water law disconnecting rights from land ownership.', cat: 'water' },
+  { en: 'Beneficial Use', it: 'Uso Benefico / Uso Produttivo', ctx: 'Legal requirement to actively use water to maintain ownership of the appropriation right.', cat: 'water' },
+  { en: 'Instream Flow', it: 'Deflusso Instream / Flusso Ambientale', ctx: 'Water left in the river for ecological purposes — now "beneficial use" under H.B. 33.', cat: 'water' },
+  { en: 'Fallow Land', it: 'Terreno a Riposo (Maggese)', ctx: 'Unplanted arable land. Utah H.B. 520 protects water rights during voluntary fallowing.', cat: 'water' },
+  { en: 'Public Water Concession', it: 'Concessione di Derivazione di Acque Pubbliche', ctx: 'Italian system: water is state property, temporarily granted via administrative authorization.', cat: 'water' },
+  { en: 'Minimum Vital Flow', it: 'Deflusso Minimo Vitale (DMV)', ctx: 'Mandatory minimum water left in any Italian watercourse after agricultural diversion.', cat: 'water' },
+  { en: 'Nitrate Vulnerable Zone (NVZ)', it: 'Zona Vulnerabile ai Nitrati (ZVN)', ctx: 'EU-designated areas requiring strict limits: max 170 kg N/ha/year from livestock effluents.', cat: 'nitrates' },
+  { en: 'Agronomic Utilization Plan', it: 'Piano di Utilizzazione Agronomica (PUA)', ctx: 'Mandatory Italian document mathematically balancing nitrogen inputs vs. crop uptake.', cat: 'nitrates' },
+  { en: 'Eutrophication', it: 'Eutrofizzazione', ctx: 'Oxygen depletion from algae blooms driven by excess agricultural N and P runoff — creates "dead zones".', cat: 'nitrates' },
+  { en: 'Livestock Effluents / Manure', it: 'Effluenti di Allevamento / Letame / Liquami', ctx: 'Organic fertilizers regulated by winter spreading bans and mandatory 90–180 day storage.', cat: 'nitrates' },
+  { en: 'Winter Cover Crops', it: 'Colture di Copertura Invernale', ctx: 'Mandatory plants grown during winter to prevent soil erosion and nitrogen leaching.', cat: 'nitrates' },
+  { en: 'Cooperative Federalism', it: 'Federalismo Cooperativo', ctx: 'US governance model: federal standards + state implementation flexibility (CAA architecture).', cat: 'law' },
+  { en: 'Evapotranspiration (ET)', it: 'Evapotraspirazione', ctx: 'Combined soil evaporation + plant transpiration; key metric for precision irrigation scheduling.', cat: 'water' },
+  { en: 'State Implementation Plan (SIP)', it: 'Piano d\'Azione Statale (per la qualità dell\'aria)', ctx: 'State regulatory roadmap for achieving federal NAAQS within its borders.', cat: 'law' },
+  { en: 'Testo Unico Ambientale', it: 'D.lgs. 152/2006', ctx: 'Italy\'s comprehensive environmental code — VIA, water concessions, Nitrates Directive transposition.', cat: 'law' },
+];
+
+const catLabels = { air: 'Air Quality', water: 'Water Law', nitrates: 'Nitrates / EU', law: 'Legal Framework' };
+const catColors = { air: 'tag-air', water: 'tag-water', nitrates: 'tag-nitrates', law: 'tag-law' };
+
+function renderGloss(filter = 'all') {
+  const grid = document.getElementById('glossGrid');
+  const terms = filter === 'all' ? glossTerms : glossTerms.filter(t => t.cat === filter);
+  grid.innerHTML = terms.map(t => `
+    <div class="gterm ${t.cat === 'nitrates' ? 'ita' : ''}">
+      <span class="gterm-tag ${catColors[t.cat]}">${catLabels[t.cat]}</span>
+      <div class="en">${t.en}</div>
+      <div class="it">${t.it}</div>
+      <div class="ctx">${t.ctx}</div>
+    </div>
+  `).join('');
+}
+
+function filterGloss(cat) {
+  document.querySelectorAll('.gf-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderGloss(cat);
+}
+
+renderGloss();
+</script>
+</body>
+</html>
